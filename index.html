@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mi Álbum Mundial 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg:#07120d;
+    --bg2:#0b1a13;
+    --card:#102019;
+    --card-edge:rgba(255,255,255,.07);
+    --pitch:#15c46b;
+    --pitch-deep:#0e9f56;
+    --gold:#f4c430;
+    --gold-soft:#ffe08a;
+    --text:#eaf3ee;
+    --muted:#7e978c;
+    --dim:#3c5249;
+    --coke:#e4002b;
+    --coke-deep:#b30022;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Sora',system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(21,196,107,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(244,196,48,.07), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 70px;}
+
+  /* ===== HEADER ===== */
+  header{margin-bottom:20px;}
+  .kicker{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--pitch);font-weight:700;margin:0 0 6px;
+  }
+  h1{
+    font-family:'Anton',sans-serif;font-weight:400;
+    font-size:clamp(38px,9vw,72px);line-height:.92;margin:0;
+    letter-spacing:.01em;text-transform:uppercase;
+    background:linear-gradient(110deg,#fff 0%,var(--gold-soft) 45%,var(--gold) 70%,#c79412 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 16px rgba(244,196,48,.18));
+  }
+  .sub{color:var(--muted);font-size:14px;margin-top:8px;}
+
+  /* ===== SCOREBOARD ===== */
+  .board{
+    margin-top:20px;background:linear-gradient(160deg,var(--card),#0c1812);
+    border:1px solid var(--card-edge);border-radius:20px;
+    padding:20px 20px 22px;position:relative;overflow:hidden;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.8);
+  }
+  .board::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(21,196,107,.06),transparent 40%);
+  }
+  .board-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .big-num{font-family:'Anton',sans-serif;font-size:clamp(40px,11vw,64px);line-height:1;color:var(--text);}
+  .big-num span{color:var(--muted);font-size:.42em;}
+  .pct-badge{
+    font-family:'Anton',sans-serif;font-size:clamp(26px,7vw,40px);
+    color:var(--gold);text-align:right;line-height:1;
+  }
+  .pct-badge small{display:block;font-family:'Sora';font-size:11px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+  .track{height:12px;border-radius:99px;background:#0a130e;border:1px solid var(--card-edge);
+    margin-top:16px;overflow:hidden;}
+  .track > i{display:block;height:100%;border-radius:99px;width:0;
+    background:linear-gradient(90deg,var(--pitch-deep),var(--pitch) 60%,var(--gold));
+    box-shadow:0 0 18px rgba(21,196,107,.5);transition:width .5s cubic-bezier(.2,.8,.2,1);}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .chip{flex:1 1 0;min-width:120px;background:#0a130e;border:1px solid var(--card-edge);
+    border-radius:14px;padding:11px 14px;}
+  .chip b{display:block;font-family:'Anton',sans-serif;font-size:24px;line-height:1.1;color:var(--text);}
+  .chip span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .chip.green b{color:var(--pitch);}
+  .chip.gold b{color:var(--gold);}
+  .chip.red b{color:#ff6b6b;}
+
+  /* ===== CONTROLS ===== */
+  .controls{position:sticky;top:0;z-index:30;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    margin:14px -16px 16px;padding:12px 16px;
+    background:rgba(8,17,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-edge);}
+  .search{flex:1 1 220px;position:relative;}
+  .search input{
+    width:100%;padding:13px 14px 13px 40px;border-radius:13px;
+    background:var(--card);border:1px solid var(--card-edge);color:var(--text);
+    font-family:'Sora';font-size:15px;outline:none;transition:border-color .2s;
+  }
+  .search input::placeholder{color:var(--dim);}
+  .search input:focus{border-color:var(--pitch);}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5;}
+  .seg{display:flex;background:var(--card);border:1px solid var(--card-edge);border-radius:13px;padding:4px;gap:4px;}
+  .seg button{
+    border:0;background:transparent;color:var(--muted);font-family:'Sora';font-weight:600;
+    font-size:14px;padding:9px 16px;border-radius:9px;cursor:pointer;transition:.2s;white-space:nowrap;
+  }
+  .seg button.on{background:linear-gradient(160deg,var(--pitch),var(--pitch-deep));color:#04140c;box-shadow:0 6px 16px -6px var(--pitch);}
+
+  /* ===== TEAM GRID ===== */
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;}
+  .card{
+    background:linear-gradient(165deg,var(--card),#0c1711);
+    border:1px solid var(--card-edge);border-radius:18px;padding:16px;
+    position:relative;transition:transform .15s,box-shadow .2s;
+  }
+  .card.complete{border-color:rgba(244,196,48,.45);
+    box-shadow:0 0 0 1px rgba(244,196,48,.18),0 20px 40px -28px rgba(244,196,48,.5);}
+  .card.hidden{display:none;}
+  .card-head{display:flex;align-items:center;gap:11px;margin-bottom:13px;}
+  .flag{font-size:26px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));}
+  .card.coca .flag{font-size:24px;}
+  .team-name{flex:1;min-width:0;}
+  .team-name b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:23px;line-height:1;letter-spacing:.05em;color:var(--text);}
+  .team-name .name{display:block;font-size:12px;color:var(--muted);line-height:1.2;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .card.complete .team-name b{color:var(--gold);}
+  .count{font-family:'Anton',sans-serif;font-size:18px;color:var(--muted);white-space:nowrap;}
+  .count em{color:var(--text);font-style:normal;}
+  .card.complete .count em{color:var(--gold);}
+  .mini-track{height:5px;border-radius:99px;background:#0a130e;overflow:hidden;margin-bottom:14px;}
+  .mini-track > i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--pitch-deep),var(--pitch));transition:width .4s;}
+  .card.complete .mini-track > i{background:linear-gradient(90deg,var(--gold),var(--gold-soft));}
+
+  .cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;}
+  .cell{
+    aspect-ratio:1;border-radius:10px;border:1.5px dashed var(--dim);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;color:var(--dim);cursor:pointer;
+    background:rgba(255,255,255,.012);user-select:none;
+    transition:transform .12s,background .18s,color .18s,border-color .18s;position:relative;
+  }
+  .cell:active{transform:scale(.88);}
+  .cell.owned{
+    border:1.5px solid transparent;color:#04140c;
+    background:linear-gradient(160deg,var(--pitch),var(--pitch-deep));
+    box-shadow:0 5px 14px -6px var(--pitch),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1.5px rgba(244,196,48,.35);
+    animation:pop .22s ease;
+  }
+  .cell.owned::after{content:"";position:absolute;top:4px;right:5px;width:4px;height:4px;border-radius:99px;background:var(--gold-soft);}
+  .card.coca .cell.owned{background:linear-gradient(160deg,var(--coke),var(--coke-deep));color:#fff;
+    box-shadow:0 5px 14px -6px var(--coke),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1.5px rgba(255,255,255,.25);}
+  @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @media(hover:hover){.cell:hover{border-color:var(--pitch);color:var(--pitch);}.cell.owned:hover{filter:brightness(1.08);}}
+
+  body[data-filter="faltantes"] .cell.owned{display:none;}
+  body[data-filter="faltantes"] .card.complete{display:none;}
+
+  .empty{text-align:center;color:var(--muted);padding:50px 0;font-size:15px;}
+
+  /* ===== FOOTER ===== */
+  footer{margin-top:34px;padding-top:22px;border-top:1px solid var(--card-edge);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:6px;}
+  .legend .ok{background:linear-gradient(160deg,var(--pitch),var(--pitch-deep));}
+  .legend .no{border:1.5px dashed var(--dim);background:transparent;}
+  .actions{display:flex;gap:10px;}
+  .actions button{background:transparent;border:1px solid var(--card-edge);color:var(--muted);
+    font-family:'Sora';font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;transition:.2s;}
+  .actions button:hover{color:var(--text);border-color:var(--muted);}
+  .savedot{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
+  .savedot i{width:7px;height:7px;border-radius:99px;background:var(--pitch);box-shadow:0 0 8px var(--pitch);}
+  .savedot i.warn{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+  @media(max-width:560px){
+    .wrap{padding:16px 12px 64px;}
+    h1{font-size:clamp(32px,11vw,52px);}
+    #grid{grid-template-columns:1fr;gap:14px;}
+    .cells{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;}
+    .cell{font-size:16px;border-radius:12px;}
+    .board{padding:16px 16px 18px;}
+    .controls{margin:10px -12px 14px;padding:12px;}
+    footer{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body data-filter="todas">
+<div class="wrap">
+  <header>
+    <p class="kicker">Panini · Coleccionable</p>
+    <h1>Mi Álbum<br>Mundial 2026</h1>
+    <p class="sub">Toca cualquier número para marcar la figurita que ya tienes. Tu avance se guarda automáticamente en este navegador (teléfono o computadora).</p>
+  </header>
+
+  <section class="board">
+    <div class="board-top">
+      <div class="big-num"><span id="haveBig">0</span><span> / <span id="totalBig">0</span></span></div>
+      <div class="pct-badge"><small>Completado</small><span id="pct">0%</span></div>
+    </div>
+    <div class="track"><i id="bar"></i></div>
+    <div class="chips">
+      <div class="chip green"><b id="cHave">0</b><span>Tengo</span></div>
+      <div class="chip red"><b id="cMiss">0</b><span>Me faltan</span></div>
+      <div class="chip gold"><b id="cDone">0</b><span>Álbumes llenos</span></div>
+      <div class="chip"><b id="cTeams">0</b><span>Secciones</span></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Buscar selección (ej. Argentina, MEX, Coca)…" autocomplete="off">
+    </div>
+    <div class="seg">
+      <button data-f="todas" class="on">Todas</button>
+      <button data-f="faltantes">Solo faltantes</button>
+    </div>
+  </div>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No hay resultados para tu búsqueda.</div>
+
+  <footer>
+    <div class="legend">
+      <span><i class="ok"></i>La tengo</span>
+      <span><i class="no"></i>Me falta</span>
+      <span class="savedot"><i id="dot"></i><span id="saveTxt">Guardado</span></span>
+    </div>
+    <div class="actions">
+      <button id="clear">Borrar todo</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+const STORAGE_KEY='panini_mundial2026_blank_v2';
+
+const TEAMS=[
+  {code:'FWC',name:'FIFA World Cup',flag:'🏆',start:0},
+  {code:'MEX',name:'México',flag:'🇲🇽'},
+  {code:'RSA',name:'Sudáfrica',flag:'🇿🇦'},
+  {code:'KOR',name:'Corea del Sur',flag:'🇰🇷'},
+  {code:'CZE',name:'República Checa',flag:'🇨🇿'},
+  {code:'CAN',name:'Canadá',flag:'🇨🇦'},
+  {code:'BIH',name:'Bosnia y Herzegovina',flag:'🇧🇦'},
+  {code:'QAT',name:'Catar',flag:'🇶🇦'},
+  {code:'SUI',name:'Suiza',flag:'🇨🇭'},
+  {code:'BRA',name:'Brasil',flag:'🇧🇷'},
+  {code:'MAR',name:'Marruecos',flag:'🇲🇦'},
+  {code:'HAI',name:'Haití',flag:'🇭🇹'},
+  {code:'SCO',name:'Escocia',flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},
+  {code:'USA',name:'Estados Unidos',flag:'🇺🇸'},
+  {code:'PAR',name:'Paraguay',flag:'🇵🇾'},
+  {code:'AUS',name:'Australia',flag:'🇦🇺'},
+  {code:'TUR',name:'Turquía',flag:'🇹🇷'},
+  {code:'GER',name:'Alemania',flag:'🇩🇪'},
+  {code:'CUW',name:'Curazao',flag:'🇨🇼'},
+  {code:'CIV',name:'Costa de Marfil',flag:'🇨🇮'},
+  {code:'ECU',name:'Ecuador',flag:'🇪🇨'},
+  {code:'NED',name:'Países Bajos',flag:'🇳🇱'},
+  {code:'JPN',name:'Japón',flag:'🇯🇵'},
+  {code:'SWE',name:'Suecia',flag:'🇸🇪'},
+  {code:'TUN',name:'Túnez',flag:'🇹🇳'},
+  {code:'BEL',name:'Bélgica',flag:'🇧🇪'},
+  {code:'EGY',name:'Egipto',flag:'🇪🇬'},
+  {code:'IRN',name:'Irán',flag:'🇮🇷'},
+  {code:'NZL',name:'Nueva Zelanda',flag:'🇳🇿'},
+  {code:'ESP',name:'España',flag:'🇪🇸'},
+  {code:'CPV',name:'Cabo Verde',flag:'🇨🇻'},
+  {code:'KSA',name:'Arabia Saudita',flag:'🇸🇦'},
+  {code:'URU',name:'Uruguay',flag:'🇺🇾'},
+  {code:'FRA',name:'Francia',flag:'🇫🇷'},
+  {code:'SEN',name:'Senegal',flag:'🇸🇳'},
+  {code:'IRQ',name:'Irak',flag:'🇮🇶'},
+  {code:'NOR',name:'Noruega',flag:'🇳🇴'},
+  {code:'ARG',name:'Argentina',flag:'🇦🇷'},
+  {code:'ALG',name:'Argelia',flag:'🇩🇿'},
+  {code:'AUT',name:'Austria',flag:'🇦🇹'},
+  {code:'JOR',name:'Jordania',flag:'🇯🇴'},
+  {code:'POR',name:'Portugal',flag:'🇵🇹'},
+  {code:'COD',name:'RD del Congo',flag:'🇨🇩'},
+  {code:'UZB',name:'Uzbekistán',flag:'🇺🇿'},
+  {code:'COL',name:'Colombia',flag:'🇨🇴'},
+  {code:'ENG',name:'Inglaterra',flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},
+  {code:'CRO',name:'Croacia',flag:'🇭🇷'},
+  {code:'GHA',name:'Ghana',flag:'🇬🇭'},
+  {code:'PAN',name:'Panamá',flag:'🇵🇦'},
+  {code:'COCA',name:'Coca-Cola',flag:'🥤',count:12,coca:true}
+];
+TEAMS.forEach(t=>{if(!t.count)t.count=20; if(t.start===undefined)t.start=1;});
+
+let owned={};
+
+/* Guardado: usa el almacenamiento de Claude si existe; si no, localStorage del navegador
+   (para cuando el archivo se abre suelto, fuera de Claude). */
+const store={
+  async get(){
+    if(typeof window!=='undefined' && window.storage){
+      try{const r=await window.storage.get(STORAGE_KEY);return r&&r.value?r.value:null;}catch(e){}
+    }
+    try{return localStorage.getItem(STORAGE_KEY);}catch(e){return null;}
+  },
+  async set(v){
+    if(typeof window!=='undefined' && window.storage){
+      try{await window.storage.set(STORAGE_KEY,v);return true;}catch(e){}
+    }
+    try{localStorage.setItem(STORAGE_KEY,v);return true;}catch(e){return false;}
+  }
+};
+
+/* álbum vacío: nada marcado al inicio */
+function buildSeed(){
+  const seed={};
+  TEAMS.forEach(t=>{ seed[t.code]=[]; });
+  return seed;
+}
+
+/* ---------- persistence ---------- */
+async function loadState(){
+  const raw=await store.get();
+  if(raw){ try{ owned=JSON.parse(raw); normalize(); return; }catch(e){} }
+  owned=buildSeed();
+  await saveState(true);
+}
+function normalize(){ TEAMS.forEach(t=>{ if(!Array.isArray(owned[t.code])) owned[t.code]=[]; }); }
+
+let saveTimer=null;
+function queueSave(){
+  setDot('warn','Guardando…');
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>saveState(),450);
+}
+async function saveState(silent){
+  const ok=await store.set(JSON.stringify(owned));
+  if(!silent) setDot(ok?'ok':'warn',ok?'Guardado':'No se pudo guardar');
+}
+function setDot(state,txt){
+  const dot=document.getElementById('dot');
+  dot.className = state==='warn'?'warn':'';
+  document.getElementById('saveTxt').textContent=txt;
+}
+
+/* ---------- helpers ---------- */
+function has(code,n){return owned[code] && owned[code].includes(n);}
+function teamCount(code){return (owned[code]||[]).length;}
+function teamTotal(code){return TEAMS.find(t=>t.code===code).count;}
+const TOTAL = TEAMS.reduce((s,t)=>s+t.count,0);
+function totalHave(){return TEAMS.reduce((s,t)=>s+teamCount(t.code),0);}
+
+/* ---------- build ---------- */
+function buildGrid(){
+  const grid=document.getElementById('grid');
+  grid.innerHTML=TEAMS.map(t=>{
+    const cells=[];
+    for(let n=t.start;n<t.start+t.count;n++){
+      const lbl=(t.code==='FWC')?String(n).padStart(2,'0'):n;
+      cells.push(`<div class="cell${has(t.code,n)?' owned':''}" data-code="${t.code}" data-n="${n}">${lbl}</div>`);
+    }
+    return `<div class="card${t.coca?' coca':''}" data-code="${t.code}" data-name="${t.name.toLowerCase()}">
+      <div class="card-head">
+        <span class="flag">${t.flag}</span>
+        <span class="team-name"><b>${t.code}</b><span class="name">${t.name}</span></span>
+        <span class="count"><em class="have">${teamCount(t.code)}</em>/${t.count}</span>
+      </div>
+      <div class="mini-track"><i style="width:${teamCount(t.code)/t.count*100}%"></i></div>
+      <div class="cells">${cells.join('')}</div>
+    </div>`;
+  }).join('');
+  TEAMS.forEach(t=>refreshCard(t.code));
+}
+
+function refreshCard(code){
+  const card=document.querySelector(`.card[data-code="${code}"]`);
+  if(!card)return;
+  const have=teamCount(code),tot=teamTotal(code);
+  card.querySelector('.have').textContent=have;
+  card.querySelector('.mini-track > i').style.width=(have/tot*100)+'%';
+  card.classList.toggle('complete',have===tot);
+}
+
+function refreshBoard(){
+  const have=totalHave();
+  const miss=TOTAL-have;
+  const done=TEAMS.filter(t=>teamCount(t.code)===t.count).length;
+  const pct=Math.round(have/TOTAL*100);
+  document.getElementById('haveBig').textContent=have;
+  document.getElementById('totalBig').textContent=TOTAL;
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('cHave').textContent=have;
+  document.getElementById('cMiss').textContent=miss;
+  document.getElementById('cDone').textContent=done;
+  document.getElementById('cTeams').textContent=TEAMS.length;
+}
+
+/* ---------- toggle ---------- */
+document.getElementById('grid').addEventListener('click',e=>{
+  const cell=e.target.closest('.cell');
+  if(!cell)return;
+  const code=cell.dataset.code, n=+cell.dataset.n;
+  const arr=owned[code]||(owned[code]=[]);
+  const i=arr.indexOf(n);
+  if(i>=0){arr.splice(i,1);cell.classList.remove('owned');}
+  else{arr.push(n);cell.classList.add('owned');}
+  refreshCard(code);
+  refreshBoard();
+  queueSave();
+});
+
+/* ---------- filters / search ---------- */
+function applyFilter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll('.card').forEach(card=>{
+    const match = !q || card.dataset.name.includes(q) || card.dataset.code.toLowerCase().includes(q);
+    card.classList.toggle('hidden',!match);
+    if(match)visible++;
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
+}
+document.getElementById('q').addEventListener('input',applyFilter);
+document.querySelectorAll('.seg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.body.dataset.filter=b.dataset.f;
+  });
+});
+
+/* ---------- actions ---------- */
+document.getElementById('clear').addEventListener('click',async()=>{
+  if(!confirm('¿Borrar TODAS las marcas y empezar el álbum desde cero?'))return;
+  TEAMS.forEach(t=>owned[t.code]=[]);
+  buildGrid();refreshBoard();await saveState();setDot('ok','Álbum vaciado');
+});
+
+/* ---------- init ---------- */
+(async()=>{
+  await loadState();
+  buildGrid();
+  refreshBoard();
+  applyFilter();
+  setDot('ok','Guardado');
+})();
+</script>
+</body>
+</html>
